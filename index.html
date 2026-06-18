@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Amazon Crisis – Deforestation in Colombia</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #0f2318;
+    --forest: #1a3d2b;
+    --mid: #2d6a4f;
+    --soft: #52b788;
+    --mint: #d8f3dc;
+    --amber: #e09b1a;
+    --bg: #f4faf5;
+    --text: #1a2e1f;
+    --gray: #6b7c6e;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--dark);
+    padding: 0 50px;
+    height: 62px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.nav-brand {
+    color: var(--soft);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-brand span {
+    font-size: 1.3rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+}
+
+nav ul li a {
+    color: #aed6b8;
+    text-decoration: none;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: var(--mid);
+    color: #fff;
+}
+
+#home {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0a1d12 0%, #1a3d2b 45%, #2d6a4f 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 40px 80px;
+}
+
+.hero-eyebrow {
+    color: var(--amber);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    border: 1px solid var(--amber);
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 20px;
+}
+
+.hero-title-en {
+    color: #fff;
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+}
+
+.hero-title-es {
+    color: var(--mint);
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.hero-desc {
+    color: #9fcaaa;
+    font-size: 1rem;
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 44px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+}
+
+.btn-primary {
+    background-color: var(--amber);
+    color: #fff;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--mint);
+    border: 2px solid var(--soft);
+}
+
+.btn-ghost:hover {
+    background-color: var(--mid);
+    border-color: var(--mid);
+    color: #fff;
+}
+
+.btn-send {
+    background-color: var(--soft);
+    color: #fff;
+    width: 100%;
+    margin-top: 5px;
+    border-radius: 8px;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    background-color: #fff;
+    border-bottom: 1px solid #e2eee5;
+}
+
+.stat-item {
+    padding: 32px 40px;
+    text-align: center;
+    border-right: 1px solid #e2eee5;
+    flex: 1;
+    min-width: 200px;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--forest);
+    display: block;
+}
+
+.stat-suffix {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--amber);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-top: 6px;
+    line-height: 1.4;
+    max-width: 140px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 75px 40px;
+}
+
+.section-wrap.alt {
+    background-color: #edf7f0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 14px;
+}
+
+.section-line {
+    width: 50px;
+    height: 3px;
+    background-color: var(--amber);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.alt-bg {
+    background-color: #edf7f0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 26px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 3px solid var(--soft);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.11);
+}
+
+.card-icon {
+    font-size: 1.9rem;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 9px;
+}
+
+.card p {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.65;
+}
+
+.card.effect {
+    border-top-color: var(--amber);
+}
+
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.sol-card {
+    background: linear-gradient(145deg, var(--forest), var(--dark));
+    border-radius: 10px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.25s;
+}
+
+.sol-card:hover {
+    transform: scale(1.025);
+}
+
+.sol-card .sol-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.sol-card h3 {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--soft);
+    margin-bottom: 10px;
+}
+
+.sol-card p {
+    font-size: 0.85rem;
+    color: #8dc9a1;
+    line-height: 1.6;
+}
+
+.contact-section {
+    background: var(--dark);
+    padding: 75px 40px;
+    text-align: center;
+}
+
+.contact-section .section-title {
+    color: var(--soft);
+}
+
+.contact-section .section-eyebrow {
+    color: var(--amber);
+}
+
+.contact-desc {
+    color: #7db88d;
+    font-size: 0.95rem;
+    max-width: 460px;
+    margin: 0 auto 38px;
+    line-height: 1.7;
+}
+
+.contact-form {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 8px;
+    border: 1px solid #2d6a4f;
+    background-color: #142d1d;
+    color: var(--mint);
+    font-size: 0.92rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.25s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #4d8a5d;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--soft);
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.form-msg {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--soft);
+    display: none;
+}
+
+footer {
+    background-color: #070e09;
+    color: #3a6644;
+    text-align: center;
+    padding: 22px 40px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+footer span {
+    color: var(--soft);
+}
+
+.back-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background-color: var(--mid);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    transition: background-color 0.2s;
+    z-index: 999;
+}
+
+.back-top:hover {
+    background-color: var(--forest);
+}
+
+.back-top.visible {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 0 20px;
+    }
+    nav ul {
+        gap: 3px;
+    }
+    nav ul li a {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+    }
+    .hero-title-en {
+        font-size: 2rem;
+    }
+    .stat-item {
+        padding: 24px 20px;
+        min-width: 150px;
+    }
+    .section-wrap {
+        padding: 55px 24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="nav-brand"><span>🌿</span> Amazon Crisis</div>
+    <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#causes">Causes</a></li>
+        <li><a href="#effects">Effects</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home">
+    <span class="hero-eyebrow">Environmental Problem · Colombia</span>
+    <h1 class="hero-title-en">The Amazon Crisis:<br>Deforestation in Colombia</h1>
+    <p class="hero-title-es">La Crisis Amazónica: La Deforestación en Colombia</p>
+    <p class="hero-desc">
+        Every year Colombia loses thousands of hectares of Amazon rainforest due to illegal burning, cattle ranching, and illegal crops. 
+        This threatens biodiversity, climate stability, and the lives of millions of people.
+    </p>
+    <div class="hero-buttons">
+        <a href="#causes" class="btn btn-primary">Learn More</a>
+        <a href="#solutions" class="btn btn-ghost">Take Action</a>
+    </div>
+</section>
+
+<div class="stats-bar">
+    <div class="stat-item">
+        <span class="stat-num"><span class="count" data-target="170">0</span><span class="stat-suffix">K+</span></span>
+        <p class="stat-label">Hectares deforested per year in Colombia</p>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num"><span class="count" data-target="58">0</span><span class="stat-suffix">%</span></span>
+        <p class="stat-label">Of Colombia's territory is Amazon region</p>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num"><span class="count" data-target="1200">0</span><span class="stat-suffix">+</span></span>
+        <p class="stat-label">Species threatened by deforestation</p>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num"><span class="count" data-target="400">0</span><span class="stat-suffix">K</span></span>
+        <p class="stat-label">Indigenous people directly affected</p>
+    </div>
+</div>
+
+<div id="causes">
+    <div class="section-wrap">
+        <div class="section-header">
+            <span class="section-eyebrow">Entendiendo el Problema</span>
+            <h2 class="section-title">Principales Causas de la Deforestación</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">🔥</div>
+                <h3>Quemas Ilegales</h3>
+                <p>Campesinos y grupos ilegales usan el fuego para limpiar terrenos forestales destinados a ganadería y agricultura, destruyendo miles de hectáreas cada temporada seca en la Amazonía colombiana.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🐄</div>
+                <h3>Ganadería Extensiva</h3>
+                <p>La ganadería a gran escala es el principal motor de deforestación. Vastas áreas de bosque son reemplazadas por potreros sin ningún control ambiental ni regulación estatal.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⛏️</div>
+                <h3>Minería Ilegal</h3>
+                <p>La extracción de oro contamina ríos con mercurio y destruye los ecosistemas boscosos circundantes, afectando con especial gravedad los territorios indígenas y la fauna silvestre.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌿</div>
+                <h3>Cultivos Ilícitos</h3>
+                <p>Los cultivos de coca avanzan sobre nuevas tierras amazónicas debido a la presión económica y a la ausencia de alternativas viables por parte del gobierno para las comunidades rurales vulnerables.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚜</div>
+                <h3>Infraestructura sin Planificación</h3>
+                <p>Las carreteras y proyectos de construcción abren zonas boscosas antes inaccesibles a la colonización, acelerando masivamente la deforestación en las áreas circundantes.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📉</div>
+                <h3>Débil Presencia del Estado</h3>
+                <p>La naturaleza remota de la Amazonía permite que las actividades ilegales continúen sin consecuencias. Las entidades ambientales carecen de recursos suficientes para hacer cumplir las normas de protección.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alt-bg" id="effects">
+    <div class="section-wrap">
+        <div class="section-header">
+            <span class="section-eyebrow">Lo Que Está en Juego</span>
+            <h2 class="section-title">Efectos en Colombia y el Mundo</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="card-grid">
+            <div class="card effect">
+                <div class="card-icon">🌡️</div>
+                <h3>Alteración Climática</h3>
+                <p>La Amazonía regula los patrones de lluvia de Colombia. Su destrucción altera el clima local, intensificando sequías e inundaciones que devastan la agricultura y el suministro de agua.</p>
+            </div>
+            <div class="card effect">
+                <div class="card-icon">🦜</div>
+                <h3>Pérdida de Biodiversidad</h3>
+                <p>Colombia es una de las naciones más biodiversas del planeta. La deforestación amenaza miles de especies endémicas que no existen en ningún otro lugar del mundo.</p>
+            </div>
+            <div class="card effect">
+                <div class="card-icon">💧</div>
+                <h3>Escasez de Agua</h3>
+                <p>Los bosques actúan como reservorios naturales de agua. Su destrucción reduce la disponibilidad hídrica para comunidades, ciudades y ecosistemas fluviales de todo el país.</p>
+            </div>
+            <div class="card effect">
+                <div class="card-icon">🏘️</div>
+                <h3>Desplazamiento de Comunidades</h3>
+                <p>Los pueblos indígenas pierden sus territorios, patrimonio cultural y conocimientos ancestrales a medida que sus entornos son destruidos y se ven forzados a desplazarse.</p>
+            </div>
+            <div class="card effect">
+                <div class="card-icon">💨</div>
+                <h3>Emisiones de Carbono</h3>
+                <p>La Amazonía es un sumidero global de carbono. Su deforestación libera enormes cantidades de CO₂, agravando la crisis climática mundial mucho más allá de las fronteras de Colombia.</p>
+            </div>
+            <div class="card effect">
+                <div class="card-icon">🌾</div>
+                <h3>Inseguridad Alimentaria</h3>
+                <p>Los cambios en los patrones de lluvia y la degradación de suelos reducen los rendimientos agrícolas, amenazando la seguridad alimentaria de millones de colombianos en zonas rurales y urbanas.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="solutions">
+    <div class="section-wrap">
+        <div class="section-header">
+            <span class="section-eyebrow">Qué Podemos Hacer</span>
+            <h2 class="section-title">Soluciones Propuestas</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="solutions-grid">
+            <div class="sol-card">
+                <span class="sol-icon">🛡️</span>
+                <h3>Fortalecer la Ley Ambiental</h3>
+                <p>Aumentar las sanciones por deforestación ilegal y desplegar presencia estatal permanente en los territorios amazónicos para prevenir y procesar las infracciones.</p>
+            </div>
+            <div class="sol-card">
+                <span class="sol-icon">🌱</span>
+                <h3>Programas de Reforestación</h3>
+                <p>Campañas de reforestación lideradas por el gobierno y las comunidades en zonas previamente taladas, usando especies nativas para restaurar la biodiversidad de forma efectiva.</p>
+            </div>
+            <div class="sol-card">
+                <span class="sol-icon">👩‍🌾</span>
+                <h3>Agricultura Sostenible</h3>
+                <p>Apoyar a los agricultores locales con técnicas de agroforestería que permitan producir alimentos e ingresos sin necesidad de talar nuevos terrenos boscosos.</p>
+            </div>
+            <div class="sol-card">
+                <span class="sol-icon">🎓</span>
+                <h3>Educación Ambiental</h3>
+                <p>Integrar la conciencia ambiental en los planes de estudio escolares y en programas comunitarios para construir un respeto duradero por los ecosistemas amazónicos.</p>
+            </div>
+            <div class="sol-card">
+                <span class="sol-icon">📡</span>
+                <h3>Monitoreo por Satélite</h3>
+                <p>Usar tecnología de teledetección y sensores remotos para detectar eventos de deforestación en tiempo real y permitir una respuesta gubernamental rápida y eficaz.</p>
+            </div>
+            <div class="sol-card">
+                <span class="sol-icon">🤝</span>
+                <h3>Participación Comunitaria</h3>
+                <p>Otorgar a las comunidades indígenas un rol legal y activo en la protección de sus territorios, reconociéndolas como los guardianes más efectivos de la Amazonía.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="contact-section" id="contact">
+    <span class="section-eyebrow">Participa</span>
+    <h2 class="section-title">Únete a la Causa</h2>
+    <div class="section-line" style="background-color: var(--amber); margin: 14px auto 28px;"></div>
+    <p class="contact-desc">¿Quieres ayudar a proteger la Amazonía colombiana? Déjanos tu mensaje y nos pondremos en contacto contigo.</p>
+    <div class="contact-form">
+        <input type="text" id="inp-name" placeholder="Tu Nombre">
+        <input type="email" id="inp-email" placeholder="Tu Correo Electrónico">
+        <textarea id="inp-msg" placeholder="Tu Mensaje"></textarea>
+        <button class="btn btn-send" onclick="submitForm()">Send Message</button>
+    </div>
+    <p class="form-msg" id="form-feedback">✅ ¡Gracias! Tu mensaje ha sido recibido.</p>
+</div>
+
+<footer>
+    <p>© 2025 &nbsp;|&nbsp; <span>Universidad Francisco de Paula Santander Seccional Ocaña</span></p>
+    <p>Aplicaciones Web &nbsp;·&nbsp; Ingeniería de Sistemas</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    const navLinks = document.querySelectorAll('nav ul li a');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('backTop');
+        if (window.scrollY > 350) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+
+        const sectionIds = ['home', 'causes', 'effects', 'solutions', 'contact'];
+        let current = 'home';
+        sectionIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && window.scrollY >= el.offsetTop - 80) {
+                current = id;
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    let countersStarted = false;
+
+    function runCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        document.querySelectorAll('.count').forEach(el => {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 1800;
+            const increment = target / (duration / 16);
+            let current = 0;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = Math.floor(current).toLocaleString();
+            }, 16);
+        });
+    }
+
+    const statsObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                runCounters();
+            }
+        });
+    }, { threshold: 0.3 });
+
+    const statsBar = document.querySelector('.stats-bar');
+    if (statsBar) statsObserver.observe(statsBar);
+
+    function submitForm() {
+        const name = document.getElementById('inp-name').value.trim();
+        const email = document.getElementById('inp-email').value.trim();
+        const msg = document.getElementById('inp-msg').value.trim();
+        const feedback = document.getElementById('form-feedback');
+        if (!name || !email || !msg) {
+            alert('Por favor completa todos los campos antes de enviar.');
+            return;
+        }
+        feedback.style.display = 'block';
+        document.getElementById('inp-name').value = '';
+        document.getElementById('inp-email').value = '';
+        document.getElementById('inp-msg').value = '';
+        setTimeout(() => { feedback.style.display = 'none'; }, 5000);
+    }
+</script>
+</body>
+</html>
